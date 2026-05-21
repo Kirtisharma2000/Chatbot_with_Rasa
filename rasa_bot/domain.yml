@@ -1,0 +1,864 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - thank_you
+  - ask_services
+  - ask_doctor
+  - ask_specialization
+  - ask_services_by_provider
+  - book_appointment
+  - manage_appointment
+  - ask_location
+  - ask_hours
+  - ask_insurance
+  - ask_pricing
+  - ask_covid_test
+  - ask_contact_info
+  - give_feedback
+  - inform
+  - provide_symptoms
+
+actions:
+  - action_get_services
+  - action_get_doctors
+  - action_insurance_info
+  - action_suggest_doctor
+  - action_book_appointment
+  - action_manage_appointment
+  - action_store_feedback
+  - validate_appointment_form
+  
+entities:
+  - doctor
+  - location
+  - date
+  - action
+  
+forms:
+  appointment_form:
+    required_slots:
+      - name
+      - doctor
+      - location
+      - date
+
+slots:
+  name:
+    type: text
+    mappings:
+      - type: from_text  
+
+  doctor:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: doctor
+      - type: from_text 
+
+  location:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: location
+      - type: from_text   
+
+  date:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: date
+      - type: from_text  
+
+  action:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: action
+
+responses:
+  utter_ask_name:
+    - text: "Please enter your name"
+
+  utter_ask_doctor_for_appointment:
+    - text: "Which doctor do you want to see?"
+
+  utter_ask_location_for_appointment:
+    - text: "Which location?"
+
+  utter_ask_date:
+    - text: "Please enter appointment date"
+
+  utter_appointment_summary:
+    - text: |
+        📅 Appointment Details:
+        👤 Name: {name}
+        👨‍⚕️ Doctor: {doctor}
+        📍 Location: {location}
+        🗓 Date: {date}
+
+  utter_submit_appointment:
+    - text: "✅ Your appointment has been booked successfully!"
+    - text: "Your appointment has been successfully booked."
+    - text: "Appointment confirmed. We look forward to seeing you."
+    - text: "Your booking is complete. Thank you!"
+
+  utter_greet:
+    - text: "Hello! Welcome to NewMed Immediate Care. How can I assist you today?"
+
+  utter_goodbye:
+    - text: "Goodbye! Take care and stay healthy."
+
+  utter_thank_you:
+    - text: "You're welcome! Happy to help."
+
+  utter_ask_services:
+    - text: |
+        We’ve got you covered for most everyday health needs 👍
+
+        🩺 **General Treatment**
+        We treat common conditions like cough, cold, flu, sore throat, ear infections, and minor injuries. We also help manage ongoing conditions like asthma and diabetes.
+
+        🧪 **Testing Services**
+        We offer COVID-19 testing, STD & HIV testing, blood tests, and other lab work.
+
+        📋 **Exams & Checkups**
+        You can come in for annual physicals, routine checkups, and DOT physical exams.
+
+        Not sure what you need? Just tell me what you're experiencing and I’ll guide you 🙂
+
+      buttons:
+        - title: "🧪 COVID / Lab Testing"
+          payload: "/ask_covid_test"
+
+        - title: "🩺 Talk to a Doctor"
+          payload: "/ask_doctor"
+
+        - title: "📋 Health Checkup"
+          payload: "/ask_services"
+
+        - title: "🤒 I have symptoms"
+          payload: "/provide_symptoms"
+
+        - title: "📅 Book Appointment"
+          payload: "/book_appointment"
+
+  utter_ask_doctor:
+
+    - text: "We have a team of experienced healthcare providers including physicians and certified physician assistants who can treat a wide range of conditions."
+      buttons:
+        - title: "View All Providers"
+          payload: "/ask_doctor"
+        - title: "Find by Need"
+          payload: "/ask_specialization"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+    - text: "Our medical staff includes skilled providers ready to help with urgent care, general illnesses, and preventive services. What would you like to do?"
+      buttons:
+        - title: "See Providers"
+          payload: "/ask_doctor"
+        - title: "Get Recommendation"
+          payload: "/ask_specialization"
+        - title: "Book Now"
+          payload: "/book_appointment"
+
+    - text: "I can help you find the right provider. What type of care do you need?"
+      buttons:
+        - title: "General Illness"
+          payload: "/ask_specialization{\"specialization\":\"general\"}"
+        - title: "Child Care"
+          payload: "/ask_specialization{\"specialization\":\"pediatric\"}"
+        - title: "Injury / Urgent Care"
+          payload: "/ask_specialization{\"specialization\":\"urgent\"}"
+
+    - text: "We have multiple providers like Julia Edwards, Johanna Montoya, Brian Harvey, and others. Would you like details about a specific provider or book an appointment?"
+      buttons:
+        - title: "View Providers"
+          payload: "/ask_doctor"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+  utter_ask_specialization:
+
+    - text: |
+        Our providers, such as Julia Edwards, Brian Harvey, and Johanna Montoya, are trained in urgent care and general medical services.
+
+        They handle:
+        • Routine checkups  
+        • Minor injuries and infections  
+        • Preventive care and screenings  
+        • Diagnostic services  
+
+        Would you like to book an appointment with a provider?
+      buttons:
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+        - title: "View Services"
+          payload: "/ask_services"
+
+    - text: |
+        Our medical team specializes in a wide range of healthcare services, including:
+
+        • Urgent care & emergency treatment  
+        • Primary care & wellness exams  
+        • Women’s health services  
+        • Pediatric care  
+        • Lab testing & diagnostics  
+
+        How can I assist you further?
+      buttons:
+        - title: "Find Doctor"
+          payload: "/ask_doctor"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+    - text: |
+        Based on your concern, our providers are well-equipped to help.
+
+        For example:
+        • Infections & illness → General providers  
+        • Minor injuries → Urgent care providers  
+        • Women’s health → Specialized providers  
+        • Preventive care → Primary care providers  
+
+        Would you like me to help you choose a doctor?
+      buttons:
+        - title: "Yes, suggest doctor"
+          payload: "/ask_doctor"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+    - text: |
+        Our healthcare providers are trained to treat a wide variety of conditions—from routine checkups to urgent medical needs.
+
+        Whether it’s illness, injury, or preventive care, we’ve got you covered.
+
+        What would you like to do next?
+      buttons:
+        - title: "Find a Doctor"
+          payload: "/ask_doctor"
+        - title: "View Services"
+          payload: "/ask_services"
+
+    - text: |
+        Our providers are experienced in:
+
+        • Treating infections, flu, and common illnesses  
+        • Managing chronic conditions like asthma and diabetes  
+        • Performing physical exams and screenings  
+        • Handling minor injuries, burns, and cuts  
+        • Providing lab testing and diagnostics  
+
+        Let me know if you'd like help selecting the right provider.
+      buttons:
+        - title: "Suggest Doctor"
+          payload: "/ask_doctor"
+        - title: "Book Now"
+          payload: "/book_appointment"
+
+  utter_ask_services_by_provider:
+
+    - text: |
+        For common illnesses like cold, flu, cough, fever, or infections, our providers such as:
+        • Julia Edwards  
+        • Brian Harvey  
+        • Johanna Montoya  
+
+        can diagnose and treat you effectively.
+
+        Would you like to book an appointment?
+      buttons:
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+        - title: "View Services"
+          payload: "/ask_services"
+
+    - text: |
+        For minor injuries like cuts, burns, sprains, or work-related injuries, our urgent care providers including:
+        • David Clark  
+        • Matthew Vaughn  
+        • Filimon Ramos  
+
+        are available for quick treatment.
+
+        Do you want immediate assistance?
+      buttons:
+        - title: "Book Now"
+          payload: "/book_appointment"
+        - title: "Find Doctor"
+          payload: "/ask_doctor"
+
+    - text: |
+        For women’s health concerns such as UTIs, vaginitis, or reproductive care, providers like:
+        • Maryam Iftikhar  
+        • Alvina Shaikh  
+
+        can assist you with proper diagnosis and care.
+
+        Would you like to proceed with booking?
+      buttons:
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+        - title: "Other Services"
+          payload: "/ask_services"
+
+    - text: |
+        For chronic conditions like diabetes, high blood pressure, or asthma, our experienced providers:
+        • Ishani Patel  
+        • Alexis Rivera  
+
+        offer ongoing care and treatment.
+
+        How would you like to proceed?
+      buttons:
+        - title: "Book Consultation"
+          payload: "/book_appointment"
+        - title: "Find More Doctors"
+          payload: "/ask_doctor"
+
+    - text: |
+        For lab testing, diagnostics, physical exams, or wellness checkups, providers such as:
+        • Laura Jorgensen  
+        • Andrea Seney  
+
+        can assist with accurate testing and preventive care.
+
+        Would you like to schedule a visit?
+      buttons:
+        - title: "Schedule Now"
+          payload: "/book_appointment"
+        - title: "Explore Services"
+          payload: "/ask_services"
+
+    - text: |
+        For children’s health issues like pediatric cold, flu, or minor injuries, our providers:
+        • Andrea Seney  
+        • Laura Jorgensen  
+
+        provide gentle and effective care.
+
+        Would you like to book an appointment for your child?
+      buttons:
+        - title: "Book for Child"
+          payload: "/book_appointment"
+        - title: "Back to Options"
+          payload: "/ask_doctor"
+
+  utter_manage_appointment:
+
+    - text: |
+        I can help you manage your appointment 📅
+
+        What would you like to do?
+      buttons:
+        - title: "Cancel Appointment"
+          payload: "/manage_appointment{\"action\":\"cancel\"}"
+        - title: "Reschedule Appointment"
+          payload: "/manage_appointment{\"action\":\"reschedule\"}"
+
+    - text: |
+        Sure, I can help cancel your appointment ❌
+
+        Please provide:
+        • name 
+        • Doctor name  
+        • Date of appointment  
+        • Location
+
+        This will help me find and cancel your booking quickly.
+      buttons:
+        - title: "Cancel Appointment"
+          payload: "/manage_appointment{\"action\":\"cancel\"}"
+
+    - text: |
+        🔄 Let’s update your appointment.
+
+        Please tell me what you would like to change:
+        • 📅 Date (e.g., tomorrow, next Monday)
+        • 📍 Location (clinic)
+        • 👨‍⚕️ Doctor (optional)
+
+        You can type your preference or choose an option below.
+      buttons:
+        - title: "📅 Change Date"
+          payload: "/manage_appointment{\"action\":\"reschedule\"}"
+        - title: "📍 Change Location"
+          payload: "/manage_appointment{\"action\":\"reschedule\"}"
+        - title: "👨‍⚕️ Change Doctor"
+          payload: "/manage_appointment{\"action\":\"reschedule\"}"
+
+    - text: |
+        ✅ Your appointment has been successfully updated.
+
+        If you need further changes or assistance, you can choose an option below.
+
+        How can I help you next?
+      buttons:
+        - title: "📅 Book New Appointment"
+          payload: "/book_appointment"
+        - title: "🔄 Manage Appointment"
+          payload: "/manage_appointment"
+        - title: "📋 View My Appointments"
+          payload: "/view_appointments"
+        - title: "📍 View Clinics"
+          payload: "/ask_location"
+        - title: "🏠 Main Menu"
+          payload: "/greet"
+
+  utter_ask_location:
+
+    - text: |
+        We have three convenient clinic locations for you 🏥
+
+        📍 Rolling Meadows  
+        📍 Mt. Prospect  
+        📍 Hoffman Estates
+
+        Which location would you like details for?
+      buttons:
+        - title: "Rolling Meadows"
+          payload: "/ask_location{\"location\":\"rolling_meadows\"}"
+        - title: "Mt. Prospect"
+          payload: "/ask_location{\"location\":\"mt_prospect\"}"
+        - title: "Hoffman Estates"
+          payload: "/ask_location{\"location\":\"hoffman_estates\"}"
+
+    - text: |
+        📍 *Rolling Meadows Clinic*
+
+        🏥 Address:
+        1669 W Algonquin Rd  
+        Rolling Meadows, IL 60008  
+        
+        📞 Phone: (847) 258-4500 
+        🕒 Open daily: 8:00 AM – 9:00 PM  
+
+        How would you like to proceed?
+      buttons:
+        - title: "📍 View on Map"
+          payload: "https://www.google.com/maps/search/?api=1&query=1669+W+Algonquin+Rd+Rolling+Meadows+IL+60008"
+        - title: "📞 Call Clinic"
+          payload: "tel:+18472584500"
+        - title: "📅 Book Appointment"
+          payload: "/book_appointment"
+
+    - text: |
+        📍 *Mt. Prospect Clinic*
+
+        🏥 Address:
+        2380 S Elmhurst Rd  
+        Mt. Prospect, IL 60056  
+        
+        📞 Phone: (847) 600-9832
+        🕒 Open daily: 8:00 AM – 9:00 PM  
+
+        How would you like to proceed?
+      
+      buttons:
+        - title: "📍 View on Map"
+          payload: "https://www.google.com/maps/search/?api=1&query=2380+S+Elmhurst+Rd+Mt+Prospect+IL+60056"
+        - title: "📞 Call Clinic"
+          payload: "tel:+18476009832"
+        - title: "📅 Book Appointment"
+          payload: "/book_appointment"
+
+    - text: |
+        📍 *Hoffman Estates Clinic*
+
+        🏥 Address:
+        925 N Roselle Rd  
+        Hoffman Estates, IL 60169  
+        
+        📞 Phone: (847) 310-3211 
+        🕒 Open daily: 8:00 AM – 9:00 PM 
+
+        How would you like to proceed?
+  
+      buttons:
+        - title: "📍 View on Map"
+          payload: "https://www.google.com/maps/search/?api=1&query=925+N+Roselle+Rd+Hoffman+Estates+IL+60169"
+        - title: "📞 Call Clinic"
+          payload: "tel:+18473103211"
+        - title: "📅 Book Appointment"
+          payload: "/book_appointment"
+
+  utter_ask_hours:
+
+    - text: |
+        🕒 Our clinic hours are:
+
+        • Monday – Sunday: 8:00 AM – 9:00 PM   
+
+        We are open daily for urgent care, checkups, and walk-ins.
+
+        How can I assist you next?
+      buttons:
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+        - title: "Clinic Location"
+          payload: "/ask_location"
+
+    - text: |
+        📍 Rolling Meadows Clinic Hours:
+
+        • Mon – Sun: 8:00 AM – 9:00 PM  
+
+        Walk-ins and same-day appointments are available.
+
+        Would you like to book a visit?
+      buttons:
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+        - title: "Get Address"
+          payload: "/ask_location{\"location\":\"rolling_meadows\"}"
+
+    - text: |
+        📍 Mt. Prospect Clinic Hours:
+
+        • Mon – Sun: 8:00 AM – 9:00 PM   
+
+        Available for urgent care and primary care services.
+
+        What would you like to do next?
+      buttons:
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+        - title: "Get Address"
+          payload: "/ask_location{\"location\":\"mt_prospect\"}"
+
+    - text: |
+        📍 Hoffman Estates Clinic Hours:
+
+        • Mon – Sun: 8:00 AM – 9:00 PM   
+
+        Available for urgent care and primary care services.
+
+        What would you like to do next?
+      buttons:
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+        - title: "Get Address"
+          payload: "/ask_location{\"location\":\"hoffman_estates\"}"
+
+
+    - text: |
+        🕒 Our clinics operate daily with convenient hours for patient care.
+
+        Please let me know if you need:
+        • Today’s hours  
+        • Weekend availability  
+        • Specific clinic timing  
+
+        I’ll be happy to help!
+      buttons:
+        - title: "Today’s Hours"
+          payload: "/ask_hours"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+  utter_ask_insurance:
+
+    - text: |
+        💳 Yes, we accept most major insurance plans at NewMed Immediate Care.
+
+        We work with a wide range of insurance providers, including:
+        • Blue Cross Blue Shield  
+        • Aetna  
+        • Cigna  
+        • United Healthcare  
+        • Medicare & Medicaid  
+
+        However, coverage may vary depending on your specific plan.
+
+        Would you like help verifying your insurance?
+      buttons:
+        - title: "Verify My Insurance"
+          payload: "/ask_insurance"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+    - text: |
+        💵 If you don’t have insurance, no worries!
+
+        We offer affordable **self-pay options** with transparent pricing for:
+        • Urgent care visits  
+        • Lab tests  
+        • Physical exams  
+        • Routine treatments  
+
+        Our goal is to provide quality care at a reasonable cost.
+
+        Would you like to know the pricing or book a visit?
+      buttons:
+        - title: "View Price"
+          payload: "/ask_pricing"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+    - text: |
+        ℹ️ Insurance coverage depends on:
+        • Your specific insurance plan  
+        • Type of service (urgent care, lab tests, physicals, etc.)  
+        • Network eligibility  
+
+        We recommend confirming your coverage before your visit.
+
+        How can I assist you next?
+      buttons:
+        - title: "Contact Clinic"
+          payload: "/ask_contact"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+    - text: |
+        🧪 Most insurance plans typically cover:
+        • Urgent care visits  
+        • Lab tests and diagnostics  
+        • COVID-19 testing  
+        • Routine checkups  
+
+        Final coverage depends on your insurance provider.
+
+        Would you like to schedule a visit?
+      buttons:
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+        - title: "Ask Services"
+          payload: "/ask_services"
+
+    - text: |
+        ⚠️ If your insurance is not in-network, you can still visit us.
+
+        We offer **self-pay pricing** and flexible payment options to make care accessible.
+
+        Would you like help with next steps?
+      buttons:
+        - title: "Contact Support"
+          payload: "/ask_contact"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+  utter_ask_pricing:
+
+    - text: |
+        💰 We offer transparent and affordable self-pay pricing at NewMed Immediate Care.
+
+        Here are some typical costs:
+        • Urgent care visit: starting around $100  
+        • Physical exams: $50 – $120  
+        • Lab tests: starting from $20 (varies by test)  
+
+        Final pricing depends on the service and your insurance coverage.
+
+        Would you like details for a specific service?
+      buttons:
+        - title: "Lab Test Pricing"
+          payload: "/ask_pricing{\"type\":\"lab\"}"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+    - text: |
+        🦠 Testing services pricing:
+
+        • COVID-19 Antigen Test: ~$50  
+        • COVID-19 PCR Test: ~$150  
+        • Flu Testing: ~$40 – $80  
+        • STI / STD Testing: varies by panel  
+
+        Prices may vary slightly based on the type of test.
+
+        Would you like to schedule a test?
+      buttons:
+        - title: "Book Test"
+          payload: "/book_appointment"
+        - title: "Contact Clinic"
+          payload: "/ask_contact"
+
+    - text: |
+        🧪 On-site lab pricing (self-pay):
+
+        • CBC: ~$25  
+        • Lipid Panel: ~$30  
+        • Hemoglobin A1C: ~$25  
+        • Basic Metabolic Panel: ~$25  
+        • Pregnancy Test: ~$20  
+
+        Many other tests are available at affordable rates.
+
+        Would you like help booking a lab test?
+      buttons:
+        - title: "Book Lab Test"
+          payload: "/book_appointment"
+        - title: "View Services"
+          payload: "/ask_services"
+
+    - text: |
+        🏥 Physical exam pricing:
+
+        • School Physical: ~$50  
+        • Sports Physical: ~$50  
+        • DOT Physical: ~$80 – $120  
+        • Routine Checkup: varies  
+
+        These are available for both adults and children.
+
+        What would you like to do next?
+      buttons:
+        - title: "Book Physical"
+          payload: "/book_appointment"
+        - title: "Ask More"
+          payload: "/ask_pricing"
+
+    - text: |
+        🔬 Specialized testing pricing:
+
+        • STI/STD panels: varies by test type  
+        • HIV Test: ~$25 – $50  
+        • Pap Smear: varies  
+        • Gonorrhea/Chlamydia Test: varies  
+
+        Exact pricing depends on the test and lab requirements.
+
+        Would you like assistance with booking or details?
+      buttons:
+        - title: "Book Test"
+          payload: "/book_appointment"
+        - title: "Contact Clinic"
+          payload: "/ask_contact"
+
+  utter_ask_covid_test:
+
+    - text: |
+        🦠 Yes, we offer COVID-19 testing at NewMed Immediate Care.
+
+        Available tests:
+        • Rapid Antigen Test (same-day results)  
+        • PCR Test (lab-based, more accurate)  
+
+        ✔ Walk-ins are welcome  
+        ✔ Same-day testing available  
+        ✔ Testing for both symptomatic & asymptomatic patients  
+
+        Would you like to book a COVID test?
+      buttons:
+        - title: "Book COVID Test"
+          payload: "/book_appointment"
+        - title: "Test Pricing"
+          payload: "/ask_pricing"
+        - title: "Result Time"
+          payload: "/ask_covid_test"
+        - title: "Location"
+          payload: "/ask_covid_test"
+
+    - text: |
+        ⏱️ COVID test result times:
+
+        • Rapid Antigen Test: Results in 15–30 minutes  
+        • PCR Test: Results in 24–48 hours  
+
+        Same-day testing is available at our clinics.
+
+        Would you like to schedule your visit?
+      buttons:
+        - title: "Schedule Test"
+          payload: "/book_appointment"
+        - title: "Clinic Hours"
+          payload: "/ask_hours"
+
+    - text: |
+        📍 COVID testing is available at all our locations, including:
+        • Rolling Meadows  
+        • Mt. Prospect  
+        • Hoffman Estates
+
+        ✔ Walk-ins accepted  
+        ✔ Online scheduling available  
+        ✔ Weekend & evening availability  
+
+        What would you like to do next?
+      buttons:
+        - title: "Find Location"
+          payload: "/ask_location"
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+
+    - text: |
+        ✈️ We offer COVID testing for travel and general screening.
+
+        ✔ PCR tests accepted for most travel requirements  
+        ✔ COVID + Flu testing available together  
+        ✔ Testing for adults and children  
+
+        Please check your travel guidelines for specific requirements.
+
+        Need help booking or choosing a test?
+      buttons:
+        - title: "Book Travel Test"
+          payload: "/book_appointment"
+        - title: "Ask More"
+          payload: "/ask_covid_test"
+
+  utter_ask_contact_info:
+    - text: |
+        You can easily get in touch with us—we’re here to help 😊
+
+        📞 **Phone:** (847) 258 4500 
+        📧 **Email:** info@newmedimmediatecare.com  
+
+        Whether you have questions, need help booking, or want to speak with our team, feel free to call or email us anytime.
+
+      buttons:
+        - title: "📅 Book Appointment"
+          payload: "/book_appointment"
+
+        - title: "📍 Clinic Locations"
+          payload: "/ask_location"
+
+        - title: "🕒 Working Hours"
+          payload: "/ask_hours"
+
+        - title: "🩺 Services"
+          payload: "/ask_services"
+
+        - title: "💬 Give Feedback"
+          payload: "/give_feedback"
+
+  utter_give_feedback:
+    - text: |
+        We really appreciate you taking the time to share your feedback—it helps us improve and serve you better 🙏
+
+        Would you like to share your feedback now or need help with something else?
+      buttons:
+        - title: "✍️ Share Feedback"
+          payload: "/inform"
+
+        - title: "📞 Contact Clinic"
+          payload: "/ask_contact_info"
+
+        - title: "📅 Book Appointment"
+          payload: "/book_appointment"
+
+        - title: "🩺 Services"
+          payload: "/ask_services"
+
+        - title: "🙏 Thank You"
+          payload: "/thank_you"
+
+  utter_thank_feedback:
+    - text: "Thank you for your feedback! Would you like help with anything else?"
+      buttons:
+        - title: "Book Appointment"
+          payload: "/book_appointment"
+        - title: "View Services"
+          payload: "/ask_services"
+
+  utter_default:
+    - text: "Sorry, I didn’t get that. Can you rephrase?"
+    - text: "I’m not sure I understood. Try asking about doctors, appointments, or services."
+    - text: "Oops! I didn’t understand. You can ask about booking appointments or clinic timings."
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

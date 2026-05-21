@@ -1,0 +1,9 @@
+rasa_bot/rasa_env/
+rasa_bot/models/
+rasa_bot/.rasa/
+
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/
+.idea/

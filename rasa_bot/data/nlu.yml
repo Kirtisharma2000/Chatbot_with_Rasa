@@ -1,0 +1,714 @@
+version: "3.1"
+
+nlu:
+- intent: inform
+  examples: |
+    - [John](name)
+    - [Rahul](name)
+    - [Amit](name)
+    - [Neha](name)
+    - my name is [John](name)
+    - I am [Rahul](name)
+    - this is [Amit](name)
+    - myself [Neha](name)
+    - it's [Rahul](name)
+    - [Dr. Julia Edwards](doctor)
+    - [Dr. Brian Harvey](doctor)
+    - [Dr. Johanna Montoya](doctor)
+    - I want [Dr. Julia Edwards](doctor)
+    - book with [Dr. Brian Harvey](doctor)
+    - appointment with [Dr. Johanna Montoya](doctor)
+    - I prefer [Dr. Julia Edwards](doctor)
+    - doctor [Dr. Brian Harvey](doctor)
+    - [Fresno](location)
+    - [Clovis](location)
+    - [Selma](location)
+    - in [Fresno](location)
+    - at [Clovis](location)
+    - [Selma](location) clinic
+    - I prefer [Fresno](location)
+    - book in [Clovis](location)
+    - appointment at [Selma](location)
+    - [today](date)
+    - [tomorrow](date)
+    - [next monday](date)
+    - [friday](date)
+    - on [tomorrow](date)
+    - book for [friday](date)
+    - schedule on [next week](date)
+    - for [next monday](date)
+    - my name is [Rahul](name) and I want [Dr. Brian Harvey](doctor)
+    - book [Dr. Julia Edwards](doctor) in [Fresno](location)
+    - schedule appointment with [Dr. Brian Harvey](doctor) on [tomorrow](date)
+    - I am [Amit](name) booking in [Clovis](location)
+    - [Rahul](name) book [tomorrow](date)
+
+- intent: greet
+  examples: |
+    - hi
+    - hello
+    - hey
+    - hey there
+    - greetings
+    - good morning
+    - good afternoon
+    - good evening
+    - how do you do
+    - pleased to meet you
+    - hiya
+    - yo
+    - heya
+    - hey buddy
+    - hey friend
+    - hi, how are you
+    - hello, can you help me
+    - hey, I have a question
+    - hi there, I need assistance
+    - hello, I’m looking for info
+    - hi there 
+    - hey! 
+    - hello bot
+    - yo! what’s up
+    - heyyy
+    - morning
+    - afternoon
+    - evening
+    - good night
+    - hi!
+    - hey!
+    - hello!
+    - h
+    - heyy
+    - hi there
+    - hello there
+    - hey there!
+    - hi friend
+    - hello friend
+    - greetings!
+
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - see you later
+    - talk to you later
+    - catch you later
+    - farewell
+    - take care
+    - have a nice day
+    - have a good day
+    - see ya
+    - cya
+    - later
+    - goodbye!
+    - bye!
+    - talk soon
+    - until next time
+    - I am leaving
+    - I have to go
+    - gotta go
+    - leaving now
+    - see you soon
+
+- intent: thank_you
+  examples: |
+    - thanks
+    - thank you
+    - thank you very much
+    - thanks a lot
+    - thanks so much
+    - many thanks
+    - thanks a ton
+    - thank you kindly
+    - thanks a bunch
+    - thanks buddy
+    - thank you friend
+    - thank you very much indeed
+    - thanks, I appreciate it
+    - thanks for your help
+    - thank you for your assistance
+    - much obliged
+    - grateful
+    - I am grateful
+    - thank you so much!
+    - thanks!
+
+- intent: ask_services
+  examples: |
+    - what services do you offer
+    - services
+    - tell me your services
+    - what medical services are available
+    - what do you provide
+    - clinic services
+    - urgent care services
+    - covid test
+    - std test
+    - hiv test
+    - lab test
+    - blood test
+    - do you offer testing
+    - testing services
+    - physical exam
+    - checkup
+    - annual physical
+    - dot physical
+    - health check
+    - do you treat cough
+    - cold treatment
+    - flu treatment
+    - sore throat treatment
+    - ear infection treatment
+    - do you treat injuries
+    - asthma treatment
+    - diabetes care
+    - What services do you offer?
+    - What medical services are available?
+    - Can you tell me about your urgent care services?
+    - Do you provide STD testing?
+    - What kind of STD testing do you have?
+    - Do you do COVID‑19 testing?
+    - Tell me about your COVID tests
+    - Do you offer on‑site lab services?
+    - What lab services are available?
+    - Can I get physicals there?
+    - Do you offer physical exams?
+    - What physicals do you provide?
+    - Do you treat work injuries?
+    - Do you have women’s health services?
+    - Can you treat lacerations?
+    - What do you do for ear infections?
+    - Do you treat strains and sprains?
+    - Can you help with abscesses?
+    - What are your DOT physical options?
+    - Do you treat high blood pressure?
+    - Do you provide primary care services?
+    - What diabetes care do you have?
+    - Do you treat coughs and colds?
+    - Can you help with vaginitis?
+    - What birth control services are offered?
+    - What sore throat treatments do you offer?
+    - Do you offer HIV testing or treatment?
+    - What services do you have for strep throat?
+    - Do you treat burns (minor)?
+    - Do you provide asthma treatment?
+    - Are you able to help with UTI infections?
+    - What services are included under urgent care?
+    - Tell me all the services at the clinic
+    - I want to know what medical care you provide
+  
+- intent: ask_doctor
+  examples: |
+    - who are the doctors
+    - doctors
+    - doctor list
+    - show doctors
+    - who are your doctors
+    - who works at your clinic
+    - providers
+    - medical staff
+    - available doctors
+    - list of doctors
+    - who is [Julia Edwards](doctor)
+    - tell me about [Julia Edwards](doctor)
+    - who is [Johanna Montoya](doctor)
+    - tell me about [Brian Harvey](doctor)
+    - who is [Andrea Seney](doctor)
+    - tell me about [Jacob Luka](doctor)
+    - who is [Ishani Patel](doctor)
+    - who is [David Clark](doctor)
+    - tell me about [Alvina Shaikh](doctor)
+    - who is [Shannon Shipman](doctor)
+    - tell me about [Filimon Ramos](doctor)
+    - who is [Matthew Vaughn](doctor)
+    - who is [Maryam Iftikhar](doctor)
+    - tell me about [Alexis Rivera](doctor)
+    - who is [Atzel Martinez](doctor)
+    - who is [Andrew Montoya](doctor
+    - doctors in [Mt. Prospect](location)
+    - doctors at [Rolling Meadows](location)
+    - who is available at [Mt. Prospect](location)
+    - who works at [Rolling Meadows](location)
+    - providers in [Mt. Prospect](location)
+    - doctors near [Rolling Meadows](location)
+    - Who are the doctors at your clinic?
+    - Can you tell me about your providers?
+    - I want to know the doctors available
+    - Who can I see for treatment?
+    - Tell me about your medical staff
+    - Do you have any doctors or nurse practitioners?
+    - Who works at NewMed Immediate Care?
+    - Can I see a list of your doctors?
+    - Who is Julia Edwards?
+    - Tell me about Julia Edwards
+    - Who is Johanna Montoya?
+    - Tell me about Johanna Montoya
+    - Who is Brian Harvey?
+    - Tell me about Brian Harvey
+    - Do you have Andrea Seney on staff?
+    - Who is Andrea Seney?
+    - Can you tell me about Jacob Luka?
+    - Who is Laura Jorgensen?
+    - Tell me about Ishani Patel
+    - Who is David Clark?
+    - Can I see a profile of Alvina Shaikh?
+    - Who is Shannon Shipman?
+    - Tell me about Filimon Ramos
+    - Who is Matthew Vaughn?
+    - Do you have Malak Fares?
+    - Who is Maryam Iftikhar?
+    - Tell me about Alexis Rivera
+    - Who is Atzel Martinez?
+    - Who is Andrew Montoya?
+    - Which doctor should I see for urgent care?
+    - Can I book with a specific provider?
+    - Who treats patients at the Mt. Prospect location?
+    - Who is available at the Rolling Meadows clinic?
+    - Which provider can help me today?
+
+- intent: ask_specialization
+  examples: |
+    - what is [Dr. Julia Edwards](doctor) specialization
+    - specialization of [Brian Harvey](doctor)
+    - what does [Johanna Montoya](doctor) specialize in
+    - tell me specialty of [Andrea Seney](doctor)
+    - what is [Ishani Patel](doctor) specialty
+    - what does [David Clark](doctor) specialize in
+    - specialty of [Alvina Shaikh](doctor)
+    - what does [Shannon Shipman](doctor) specialize in
+    - what is [Matthew Vaughn](doctor) specialization
+    - what is [Maryam Iftikhar](doctor) specialty
+    - what does [Alexis Rivera](doctor) specialize in
+    - what is [Atzel Martinez](doctor) specialization
+    - what does [Andrew Montoya](doctor) focus on
+    - Can you tell me [Brian Harvey](doctor) specialty?
+    - What is [Andrea Seney](doctor) area of expertise?
+    - Can you tell me [Alvina Shaikh](doctor) expertise?
+    - Can you tell me the specialties of all your doctors?
+    - Who specializes in urgent care?
+    - who specializes in urgent care
+    - Who is specialized in physicals and exams?
+    - Who focuses on minor injuries and strains?
+    - Which doctor is skilled in treating infections?
+    - Who is specialized in diabetes care?
+    - Who is specialized in asthma care?
+    - Can you tell me about the expertise of your nurse practitioners?
+    - Who is specialized in lab and diagnostic expertise?
+    - Which doctor should I see for DOT physicals?
+    - Who focuses on women’s reproductive health?
+    - What is the area of expertise of [Brian Harvey](doctor)?
+    - Who provides expertise in minor burns or abrasions?
+    - Which doctor is skilled in minor cuts or lacerations?
+    - Can you tell me which doctor specializes in urgent care at Mt. Prospect?
+  
+- intent: provide_symptoms
+  examples: |
+    - fever
+    - cough
+    - headache
+    - stomach pain
+    - chest pain
+    - sore throat
+    - cold
+    - nausea
+    - dizziness
+    - fatigue
+    - I feel sick
+    - I am not feeling well
+    - I have health issues
+    - I feel unwell
+    - I am feeling weak
+    - I have [fever](symptom)
+    - I have [cough](symptom)
+    - I have [headache](symptom)
+    - I have [body pain](symptom)
+    - I have [back pain](symptom)
+    - I have [chest pain](symptom)
+    - I have [abdominal pain](symptom)
+    - I have [stomach pain](symptom)
+    - I have [vomiting](symptom)
+    - I feel [nausea](symptom)
+    - I have [diarrhea](symptom)
+    - I have [skin rash](symptom)
+    - I have [itching](symptom)
+    - I have [eye irritation](symptom)
+    - I have [ear pain](symptom)
+    - I feel [dizzy](symptom)
+    - I feel [fatigue](symptom)
+    - I have [burning urination](symptom)
+    - I am having [fever](symptom)
+    - I am experiencing [headache](symptom)
+    - I am suffering from [back pain](symptom)
+    - I keep having [headaches](symptom)
+    - I have been feeling [dizzy](symptom)
+    - I have [fever](symptom) and [cough](symptom)
+    - I have [headache](symptom) and [nausea](symptom)
+    - I have [stomach pain](symptom) and [vomiting](symptom)
+    - I have [chest pain](symptom) and [shortness of breath](symptom)
+    - I have [fever](symptom), [cough](symptom), and [body pain](symptom)
+
+- intent: ask_services_by_provider
+  examples: |
+    - who treats cough
+    - doctor for cold
+    - flu doctor
+    - who treats fever
+    - doctor for headache
+    - who handles injuries
+    - doctor for infection
+    - who treats asthma
+    - doctor for diabetes
+    - who treats uti
+    - who handles burns
+    - doctor for cuts
+    - who treats sprain
+    - urgent care doctor
+    - who treats [cough](symptom)
+    - doctor for [fever](symptom)
+    - who can treat [asthma](symptom)
+    - doctor for [diabetes](symptom)
+    - who handles [burns](symptom)
+    - who treats [cuts](symptom)
+    - doctor for [uti](symptom)
+    - who treats [sprains](symptom)
+    - who can treat cold and flu
+    - which doctor handles minor injuries
+    - who treats infections
+    - who can help with flu symptoms
+    - which provider handles urgent care
+    - who treats common illnesses
+    - who handles lab tests
+    - which doctor provides physical exams
+    - who treats work injuries
+    - who handles women health issues
+    - which doctor treats abdominal pain
+    - who can help with sore throat
+    - who treats cough and fever
+    - doctor for cold and headache
+    - who handles flu and infection
+    - doctor for injuries and burns
+
+- intent: book_appointment
+  examples: |
+    - book appointment
+    - doctor appointment
+    - schedule visit
+    - need doctor
+    - see doctor today
+    - appointment tomorrow
+    - I want to book an appointment
+    - Can I schedule an appointment?
+    - I need to see a doctor
+    - I want to see a doctor
+    - Help me book a doctor visit
+    - I would like to make an appointment
+    - Can I get an appointment today?
+    - Can I book an appointment for tomorrow?
+    - I want an appointment this week
+    - Book a same-day appointment
+    - I need an appointment this afternoon
+    - Schedule a morning appointment
+    - Book an appointment with [Dr. Julia Edwards](doctor)
+    - I want to see [Brian Harvey](doctor)
+    - Schedule a visit with [Johanna Montoya](doctor)
+    - Can I see [Andrea Seney](doctor) tomorrow?
+    - Book [Dr. David Clark](doctor) for next week
+    - I need a checkup
+    - Book a routine physical
+    - Schedule a lab test appointment
+    - I need a COVID test appointment
+    - Book a flu shot
+    - I need urgent care
+    - Book a pediatric appointment
+    - Schedule a physical exam
+    - I need an appointment for diabetes care
+    - Can I book an appointment at [Rolling Meadows](location)?
+    - Schedule a visit at [Mt. Prospect](location)
+    - I want to see a doctor in [Rolling Meadows](location)
+    - Book an appointment with [Dr. Ishani Patel](doctor) tomorrow
+    - Schedule a checkup with [Dr. David Clark](doctor) at [Mt. Prospect](location)
+    - I need to see [Dr. Julia Edwards](doctor) today
+    - Book a flu shot appointment tomorrow morning
+    - I want a pediatric appointment in [Rolling Meadows](location)
+    - Schedule urgent care visit this evening
+
+- intent: manage_appointment
+  examples: |
+    - cancel appointment
+    - reschedule appointment
+    - change appointment
+    - move appointment
+    - cancel visit
+    - reschedule visit
+    - cancel my appointment
+    - I want to cancel my appointment
+    - Can I cancel my appointment?
+    - Please cancel my doctor visit
+    - I need to cancel my appointment
+    - cancel my appointment with [Dr. Julia Edwards](doctor)
+    - cancel my appointment at [Rolling Meadows](location)
+    - cancel my appointment today
+    - reschedule my appointment
+    - I want to reschedule my appointment
+    - Can I reschedule my visit?
+    - I need to change my appointment
+    - I want to change the date of my appointment
+    - move my appointment to another day
+    - change my appointment to next week
+    - reschedule my appointment with [Dr. Brian Harvey](doctor)
+    - move my appointment with [Dr. Johanna Montoya](doctor)
+    - change my appointment at [Mt. Prospect](location)
+    - move my appointment to [Rolling Meadows](location)
+    - change my appointment with [Dr. Ishani Patel](doctor) to tomorrow
+    - move my appointment with [Dr. David Clark](doctor) to next week
+    - reschedule my appointment at [Rolling Meadows](location)
+    - change my appointment date to Friday
+    - move my appointment to another clinic
+    - cancel and reschedule my appointment
+    - I want to cancel and book another time
+    - can I cancel and rebook my appointment?
+    - I want to cancel my appointment and reschedule it
+
+- intent: ask_location
+  examples: |
+    - clinic location
+    - address
+    - where is clinic
+    - nearest clinic
+    - directions to clinic
+    - location of clinic
+    - Where is your clinic located?
+    - Can you tell me your address?
+    - Where are you located?
+    - What is your clinic address?
+    - How can I reach your clinic?
+    - How do I get to your clinic?
+    - Where is [Rolling Meadows](location) clinic?
+    - Where is [Mt. Prospect](location) clinic?
+    - What is the address of [Rolling Meadows](location)?
+    - Can you give me directions to [Mt. Prospect](location)?
+    - How do I reach [Rolling Meadows](location)?
+    - Where are your clinics located?
+    - What are your clinic addresses?
+    - Where is the nearest clinic?
+    - Where is the nearest urgent care?
+    - Where can I go for my appointment?
+    - Where is [Dr. Julia Edwards](doctor) located?
+    - Where is [Dr. Brian Harvey](doctor)'s clinic?
+    - Where can I go for urgent care?
+    - Where is the clinic for lab tests?
+    - Where can I get a checkup?
+    - Where is the nearest clinic in [Rolling Meadows](location)?
+    - How do I get to [Mt. Prospect](location) clinic?
+    - Where should I go for my appointment?
+    - Can you give me directions to your nearest clinic?
+
+- intent: ask_hours
+  examples: |
+    - working hours
+    - opening hours
+    - clinic timing
+    - what time open
+    - what time close
+    - clinic hours today
+    - open now
+    - closing time
+    - What are your working hours?
+    - Can you tell me your opening hours?
+    - What time does your clinic open?
+    - What time do you close?
+    - What are your hours of operation?
+    - What time is the clinic open until?
+    - When does the clinic open?
+    - When do you close today?
+    - What are your weekday hours?
+    - What are your weekend hours?
+    - What time do you close on Friday?
+    - What are your Monday hours?
+    - Are you open this evening?
+    - Can I come in at 9 AM?
+    - What are the hours for [Mt. Prospect](location)?
+    - When does [Rolling Meadows](location) open?
+    - What are the hours for [Rolling Meadows](location)?
+    - Is [Mt. Prospect](location) open today?
+    - Are you open on Sundays?
+    - Are you open on Saturdays?
+    - Are you open on holidays?
+    - When can I visit the clinic?
+    - When can I come for an appointment?
+    - What time can I schedule an appointment?
+    - When do you start seeing patients?
+    - What are your urgent care hours today?
+    - Are you open during lunch hours?
+
+- intent: ask_insurance
+  examples: |
+    - insurance accepted
+    - do you take insurance
+    - insurance plans
+    - accepted insurance
+    - is insurance allowed
+    - insurance coverage
+    - Do you accept insurance?
+    - What insurance do you take?
+    - Which insurance plans are accepted?
+    - Can I use my insurance at your clinic?
+    - Is my health insurance covered?
+    - What insurances are accepted?
+    - Do you take Medicare?
+    - Do you accept Medicaid?
+    - Do you accept PPO plans?
+    - Do you accept HMO plans?
+    - Are major insurances accepted?
+    - Do you accept commercial insurance?
+    - Do you accept [United Healthcare](insurance)?
+    - Do you take [Aetna](insurance)?
+    - Is [Blue Cross](insurance) accepted?
+    - Do you accept [Cigna](insurance)?
+    - Do you take [Humana](insurance)?
+    - Will my insurance cover urgent care?
+    - Can I use insurance for a visit?
+    - Does insurance cover lab tests?
+    - Can I use insurance for a checkup?
+    - Will insurance pay for my appointment?
+    - What insurance companies are accepted?
+    - Are you in-network with insurance providers?
+    - Do you accept out-of-network plans?
+    - Can I pay using insurance?
+    - Are insurance claims handled here?
+
+- intent: ask_pricing
+  examples: |
+    - cost
+    - price
+    - how much
+    - visit cost
+    - doctor fee
+    - consultation fee
+    - How much does an urgent care visit cost?
+    - What is the cost of a doctor visit?
+    - How much is a consultation?
+    - What are your prices?
+    - What is the visit fee?
+    - How much do I need to pay?
+    - What are your self-pay prices?
+    - What are your prices without insurance?
+    - How much does treatment cost?
+    - What is the fee for a checkup?
+    - How much is a routine visit?
+    - How much is a physical exam?
+    - What is the cost of lab tests?
+    - How much does a COVID test cost?
+    - What is the price for flu testing?
+    - How much does STD testing cost?
+    - What is the cost of a pregnancy test?
+    - What is the price for a blood test?
+    - How much does an EKG cost?
+    - What is the cost of a CBC test?
+    - How much is a lipid panel?
+    - What is the fee for a vitamin test?- How much will my visit cost?
+    - What will I be charged for an appointment?
+    - Can you tell me the cost before I book?
+    - How much does everything cost here?
+
+- intent: ask_covid_test
+  examples: |
+    - covid test
+    - covid testing
+    - pcr test
+    - rapid covid test
+    - covid test near me
+    - Do you offer COVID testing?
+    - Can I get a COVID test at your clinic?
+    - What types of COVID tests do you provide?
+    - Do you have PCR COVID tests?
+    - Are rapid COVID tests available?
+    - Do you provide antigen tests?
+    - Are COVID tests available today?
+    - Are same-day COVID tests available?
+    - Are walk-in COVID tests available?
+    - Can I get tested without appointment?
+    - Are COVID tests available on weekends?
+    - Do you test for COVID at [Rolling Meadows](location)?
+    - Can I get a COVID test at [Mt. Prospect](location)?
+    - Where can I get a COVID test?
+    - Can I get tested if I have symptoms?
+    - Do you offer asymptomatic COVID testing?
+    - Can I test for COVID and flu together?
+    - Do you offer COVID tests for travel?
+    - covid test time
+    - test result time
+    - pcr result time
+    - How long does a PCR COVID test take?
+    - What is the turnaround time for results?
+    - How long does it take to get PCR results?
+    - How fast are rapid test results?
+    - What is the process for COVID testing?
+    - How do I prepare for a COVID test?
+
+- intent: ask_contact_info
+  examples: |
+    - phone number
+    - contact number
+    - clinic phone
+    - contact info
+    - email
+    - clinic email
+    - What is your phone number?
+    - How can I contact the clinic?
+    - Can I get your contact info?
+    - How do I reach the clinic?
+    - Where can I find your contact information?
+    - What is the clinic’s main number?
+    - How can I get in touch with your team?
+    - How do I contact your office?
+    - Can I call the clinic?
+    - Can you provide the clinic phone number?
+    - What is the number for appointments?
+    - Can I call to schedule an appointment?
+    - What is the main office number?
+    - How do I call your clinic?
+    - What is your email address?
+    - How do I email the clinic?
+    - Where can I send an email?
+    - What is the email for patient inquiries?
+    - What is the phone number for [Mt. Prospect](location)?
+    - How do I contact [Rolling Meadows](location)?
+    - Can I get contact details for a specific location?
+    - How do I contact staff?
+    - How do I reach your team?
+    - Can I contact customer support?
+    - How do I get help from the clinic?
+  
+- intent: give_feedback
+  examples: |
+    - feedback
+    - give feedback
+    - leave feedback
+    - review
+    - complaint
+    - suggestion
+    - I want to give feedback
+    - I have some feedback
+    - Can I provide feedback about my visit?
+    - I’d like to share my experience
+    - I want to leave a review
+    - I have a suggestion
+    - I want to report a problem
+    - I’d like to share my opinion
+    - I have feedback for the clinic
+    - I want to comment on my visit
+    - I have a complaint
+    - I want to give a compliment
+    - I’d like to share a concern
+    - I want to report an issue
+    - I want to give feedback for improvement
+    - I want to give feedback about the staff
+    - I’d like to share my experience with the doctor
+    - I want to comment on patient care
+    - I have feedback about the service
+    - I’d like to share my experience at [Rolling Meadows](location)
+    - I want to give feedback about [Mt. Prospect](location)
+    - I want to share my overall experience
+    - I’d like to comment on the clinic service

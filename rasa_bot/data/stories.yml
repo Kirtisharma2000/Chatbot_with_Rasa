@@ -1,0 +1,98 @@
+version: "3.1"
+
+stories:
+
+- story: greet user
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+- story: goodbye user
+  steps:
+    - intent: goodbye
+    - action: utter_goodbye
+
+- story: ask services
+  steps:
+    - intent: ask_services
+    - action: utter_ask_services
+    - action: action_get_services
+
+- story: ask services by provider
+  steps:
+    - intent: ask_services_by_provider
+    - action: utter_ask_services_by_provider
+
+- story: ask doctor
+  steps:
+    - intent: ask_doctor
+    - action: utter_ask_doctor
+    - action: action_get_doctors
+
+- story: ask specialization
+  steps:
+    - intent: ask_specialization
+    - action: utter_ask_specialization
+
+- story: symptom based recommendation
+  steps:
+    - intent: provide_symptoms
+    - action: action_suggest_doctor
+
+- story: working hours
+  steps:
+    - intent: ask_hours
+    - action: utter_ask_hours
+
+- story: thankyou
+  steps:
+    - intent: thank_you
+    - action: utter_thank_you
+
+- story: manage appointment
+  steps:
+    - intent: manage_appointment
+    - action: utter_manage_appointment
+
+- story: ask insurance
+  steps:
+    - intent: ask_insurance
+    - action: utter_ask_insurance
+
+- story: ask pricing
+  steps:
+    - intent: ask_pricing
+    - action: utter_ask_pricing
+
+- story: ask location
+  steps:
+    - intent: ask_location
+    - action: utter_ask_location
+
+- story: ask covid test
+  steps:
+    - intent: ask_covid_test
+    - action: utter_ask_covid_test
+
+- story: ask contact info
+  steps:
+    - intent: ask_contact_info
+    - action: utter_ask_contact_info
+
+- story: give feedback
+  steps:
+    - intent: give_feedback
+    - action: utter_give_feedback
+
+- story: submit feedback
+  steps:
+    - intent: give_feedback
+    - action: utter_give_feedback
+    - intent: inform
+    - action: action_store_feedback
+    - action: utter_thank_feedback
+
+- story: fallback
+  steps:
+    - intent: nlu_fallback
+    - action: utter_default

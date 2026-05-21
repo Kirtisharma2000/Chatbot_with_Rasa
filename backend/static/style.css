@@ -1,0 +1,91 @@
+/* General Page */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+}
+
+/* Chat Container */
+#chatbox {
+    width: 400px;
+    height: 500px;
+    border: 1px solid #ccc;
+    margin: 30px auto;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Messages Area */
+#messages {
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+/* Message Bubbles */
+.user, .bot {
+    margin: 8px 0;
+    padding: 10px;
+    border-radius: 12px;
+    max-width: 70%;
+    font-size: 14px;
+}
+
+/* User Message */
+.user {
+    background: #d1e7dd;
+    align-self: flex-end;
+}
+
+/* Bot Message */
+.bot {
+    background: #e2e3e5;
+    align-self: flex-start;
+}
+
+/* Input Area */
+#inputArea {
+    display: flex;
+    border-top: 1px solid #ccc;
+}
+
+/* Input Box */
+#msg {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+/* Send Button */
+button {
+    padding: 10px 15px;
+    border: none;
+    background: #007bff;
+    color: white;
+    cursor: pointer;
+}
+
+/* Button Hover */
+button:hover {
+    background: #0056b3;
+}
+
+/* Option Buttons (Rasa buttons) */
+.btn-option {
+    margin: 5px;
+    padding: 6px 12px;
+    background: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.btn-option:hover {
+    background: #1e7e34;
+}
